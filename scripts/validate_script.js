@@ -28,3 +28,15 @@ for (const names of [[], [regions["香港"]], Object.values(regions)]) {
   results.push(result)
 }
 process.stdout.write(JSON.stringify(results))
+
+// Stub the YAML codec here. The real response starts with a proxies key.
+const yaml = {
+  safeLoad: () => ({ proxies: results[1].proxies }),
+  safeDump: JSON.stringify
+}
+const transform = body => vm.runInNewContext(
+  script + "\ntransformFunction({body}).body",
+  { body, ProxyUtils: { yaml } }, { timeout: 2000 }
+)
+for (const body of ["ss://example", "[]", "dns: {}"]) assert.equal(transform(body), body)
+assert.deepEqual(JSON.parse(transform("proxies: []")), run({ proxies: results[1].proxies }))

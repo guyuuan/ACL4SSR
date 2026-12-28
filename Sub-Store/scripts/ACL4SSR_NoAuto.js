@@ -226,3 +226,11 @@ function main(config) {
   })
   return config
 }
+
+// Subscription / collection → Response Transformer. Leave other formats intact.
+function transformFunction(res) {
+  if (typeof res.body !== "string" || !/^proxies\s*:/m.test(res.body)) return res
+  const config = ProxyUtils.yaml.safeLoad(res.body)
+  if (Array.isArray(config?.proxies)) res.body = ProxyUtils.yaml.safeDump(main(config))
+  return res
+}
