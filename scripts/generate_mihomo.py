@@ -1,5 +1,6 @@
 """Generate Sub-Store templates from the fork's Clash tree."""
 import argparse
+import json
 import re
 import sys
 from functools import lru_cache
@@ -7,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-RAW = "https://raw.githubusercontent.com/guyuuan/ACL4SSR/"
+CDN = "https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@"
 OUT = Path("Sub-Store")
 FLAGS = {"香港": "🇭🇰", "台湾": "🇹🇼|🇨🇳|臺", "日本": "🇯🇵", "美国": "🇺🇸|🇺🇲",
          "韩国": "🇰🇷", "狮城": "🇸🇬", "欧洲": "🇪🇺"}
@@ -66,12 +67,12 @@ def provider(root, rel):
                             "IP-CIDR", "IP-CIDR6", "PROCESS-NAME"} or not sep or not payload:
                 raise ValueError(f"Check rule {rel}:{n}: {line}")
         compatible.append(line)
-    url = RAW + "master/Clash/" + rel
+    url = CDN + "master/Clash/" + rel
     if compatible != lines:
         path = OUT / "rules" / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(compatible) + "\n", encoding="utf-8")
-        url = RAW + "rm/" + path.as_posix()
+        url = CDN + "rm/" + path.as_posix()
     return {"type": "http", "behavior": "classical", "format": "text",
             "url": url, "path": "./ruleset/ACL4SSR/" + rel, "interval": 86400}
 
@@ -114,7 +115,15 @@ if __name__ == "__main__":
     if not files:
         parser.error("No INI files found under Clash/config")
     OUT.mkdir(exist_ok=True)
+    scripts = OUT / "scripts"
+    scripts.mkdir(exist_ok=True)
+    template = Path(__file__).with_name("mihomo.template.js").read_text(encoding="utf-8")
     for ini in files:
-        data = yaml.safe_dump(convert(ini), allow_unicode=True, sort_keys=False, width=2000)
+        config = convert(ini)
+        data = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=2000)
         (OUT / (ini.stem + ".yaml")).write_text(data, encoding="utf-8")
-    print(f"Generated {len(files)} templates")
+        routing = {k: v for k, v in config.items() if k != "proxies"}
+        literal = json.dumps(routing, ensure_ascii=False, indent=2).replace("\n", "\n  ")
+        script = template.replace("{ /* ACL4SSR_TEMPLATE */ }", literal)
+        (scripts / (ini.stem + ".js")).write_text(script, encoding="utf-8")
+    print(f"Generated {len(files)} YAML and JS pairs")

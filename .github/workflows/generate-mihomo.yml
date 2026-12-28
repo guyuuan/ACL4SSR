@@ -18,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,7 +42,7 @@ jobs:
           python scripts/validate_mihomo.py "$RUNNER_TEMP/Clash" --mihomo "$RUNNER_TEMP/mihomo" --mmdb "$RUNNER_TEMP/Country.mmdb"
       - name: Commit generated templates and compatible rules
         run: |
-          git add Sub-Store/*.yaml Sub-Store/rules
+          git add Sub-Store/scripts/*.js Sub-Store/*.yaml Sub-Store/rules
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

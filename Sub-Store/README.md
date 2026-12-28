@@ -2,23 +2,38 @@
 
 每份模板与 [master 中的 INI](https://github.com/guyuuan/ACL4SSR/tree/master/Clash/config) 同名，后缀换为 `.yaml`。在本目录查看全部版本。模板不含真实节点，也不设置客户端端口、DNS、TUN 或管理接口。
 
-## 使用方法
+## JS 脚本方式
 
-以下地址在文件合入 `rm` 分支后生效。以 All In One 为例，复制这行地址即可。
+[脚本目录](scripts/) 中每个 JS 与同名 YAML 对应，两种方式任选其一。JS 会在生成文件时根据节点名称移除没有匹配节点的地区组及其引用。更换订阅后重新生成文件即可恢复匹配的组。
+
+1. 在 Sub-Store 文件管理中新建 **Mihomo 配置**，选择本地内容，填入 `proxies: []`。也可以用自己的基础配置。
+2. 添加 **从订阅添加节点**，选择单条或组合订阅。先完成去重和重命名，脚本只检查已注入的 `proxies`，不会拉取 `proxy-providers` 中的节点。
+3. 在其后添加 **脚本操作**，选择链接模式，填入下方 All In One 地址。其他版本将文件名换成脚本目录中对应的名称。仅使用可信来源的脚本。也可以选择脚本模式，粘贴完整 JS 文件内容。
+4. 保存并预览，确认节点和地区组正确后，将文件下载地址导入客户端。
 
 ```text
-https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/ACL4SSR_Online_All_In_One.yaml
+https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/scripts/ACL4SSR_Online_All_In_One.js
+```
+
+**覆盖范围**：脚本重建 `proxy-groups`、`rule-providers`、`rules`，保留节点、DNS、TUN 和其他字段。自定义分流操作请放在此脚本之后。Node.js 后端须设置 `SUB_STORE_FRONTEND_BACKEND_PATH` 才能运行脚本，公网部署请保护管理接口。已用 Sub-Store 2.46.1 测试。
+
+## YAML 模板方式
+
+以下地址通过 jsDelivr 读取 `rm` 分支，更新后可能有缓存延迟。以 All In One 为例，复制这行地址即可。
+
+```text
+https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/ACL4SSR_Online_All_In_One.yaml
 ```
 
 其他常用模板可右键复制链接地址。
 
 | 模板 | 用途 |
 | --- | --- |
-| [Online](https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/ACL4SSR_Online.yaml) | 标准分流 |
-| [Online Full](https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/ACL4SSR_Online_Full.yaml) | 地区和应用分组 |
-| [Online Mini](https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/ACL4SSR_Online_Mini.yaml) | 精简分流 |
-| [Online NoAuto](https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/ACL4SSR_Online_NoAuto.yaml) | 标准版，手动选择 |
-| [Online Full NoAuto](https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/ACL4SSR_Online_Full_NoAuto.yaml) | 完整版，手动选择 |
+| [Online](https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/ACL4SSR_Online.yaml) | 标准分流 |
+| [Online Full](https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/ACL4SSR_Online_Full.yaml) | 地区和应用分组 |
+| [Online Mini](https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/ACL4SSR_Online_Mini.yaml) | 精简分流 |
+| [Online NoAuto](https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/ACL4SSR_Online_NoAuto.yaml) | 标准版，手动选择 |
+| [Online Full NoAuto](https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/ACL4SSR_Online_Full_NoAuto.yaml) | 完整版，手动选择 |
 
 1. 在 Sub-Store 添加机场或本地订阅。多个来源先创建组合订阅，按需去重和重命名，确保节点名称唯一并保留地区信息。
 2. 在文件管理中新建 **Mihomo 配置**，来源选择远程，填入上面的模板地址。
@@ -32,11 +47,11 @@ https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/ACL4SSR_Online_Al
 - 节点由 Sub-Store 解析和注入。VLESS Reality / Vision、Hysteria2 和 TUIC 等协议的支持取决于 Sub-Store 与客户端版本。模板不会重新编码节点。缺少节点时先对照订阅预览与生成文件的 `proxies`。
 - `url-test` 保留测速容差。Mihomo 的 `fallback` 和 `load-balance` 不使用容差，仅保留测试地址和周期。`FINAL` 转为 `MATCH`。
 - 现有规则文件带有 DOMAIN、IP-CIDR 等类型前缀，统一采用 classical / text。优先引用本 Fork 的 master。Mihomo 无法按完整 URL 执行 URL-REGEX，生成器会逐行警告，在 rm 的 `Sub-Store/rules/` 生成兼容副本。当前 ChinaMedia 和 ProxyMedia 各跳过 1 条，Download 跳过 7 条。相关流量继续匹配其余规则。
-- 若在其他分支或 Fork 发布，请同步修改生成器的 RAW 地址和兼容副本分支、工作流目标分支及文档链接。
+- 若在其他分支或 Fork 发布，请同步修改生成器的 CDN 地址和兼容副本分支、工作流目标分支及文档链接。
 
 ## 重新生成
 
-从 rm 分支仓库根目录运行，Python 3.12 和 PyYAML 即可。以下操作只将 master 的 Clash 目录解压到临时目录。
+从 rm 分支仓库根目录运行，使用 Python 3.12、PyYAML 和 Node.js 22 或更高版本。以下操作只将 master 的 Clash 目录解压到临时目录。
 
 ```bash
 python3 -m pip install -r scripts/requirements.txt
@@ -49,4 +64,4 @@ python3 scripts/validate_mihomo.py "$src/Clash"
 python3 scripts/validate_mihomo.py "$src/Clash" --mihomo mihomo --mmdb /path/to/Country.mmdb
 ```
 
-`Generate Mihomo templates` 工作流每天 UTC 00:45、修改生成脚本或手动触发时运行。校验通过后，若有变化则提交到 rm，需要 GitHub Actions 对此分支具有写权限。若上游删除或改名 INI，校验会报告文件集合不一致，请审核后删除对应旧模板。不要直接编辑生成的 YAML 或规则副本。
+`Generate Mihomo templates` 工作流每天 UTC 00:45、修改生成脚本或手动触发时运行。校验通过后，若有变化则提交到 rm，需要 GitHub Actions 对此分支具有写权限。若上游删除或改名 INI，校验会报告文件集合不一致，请审核后删除对应旧模板。JS 逻辑在 `scripts/mihomo.template.js` 中维护。不要直接编辑生成的 YAML、JS 或规则副本。

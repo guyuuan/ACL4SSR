@@ -353,224 +353,224 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/LocalAreaNetwork.list
     path: ./ruleset/ACL4SSR/LocalAreaNetwork.list
     interval: 86400
   UnBan:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/UnBan.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/UnBan.list
     path: ./ruleset/ACL4SSR/UnBan.list
     interval: 86400
   BanAD:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/BanAD.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/BanAD.list
     path: ./ruleset/ACL4SSR/BanAD.list
     interval: 86400
   BanProgramAD:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/BanProgramAD.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/BanProgramAD.list
     path: ./ruleset/ACL4SSR/BanProgramAD.list
     interval: 86400
   Ruleset_GoogleFCM:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/GoogleFCM.list
     path: ./ruleset/ACL4SSR/Ruleset/GoogleFCM.list
     interval: 86400
   GoogleCN:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/GoogleCN.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/GoogleCN.list
     path: ./ruleset/ACL4SSR/GoogleCN.list
     interval: 86400
   Ruleset_SteamCN:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/SteamCN.list
     path: ./ruleset/ACL4SSR/Ruleset/SteamCN.list
     interval: 86400
   Bing:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Bing.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Bing.list
     path: ./ruleset/ACL4SSR/Bing.list
     interval: 86400
   OneDrive:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/OneDrive.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/OneDrive.list
     path: ./ruleset/ACL4SSR/OneDrive.list
     interval: 86400
   Microsoft:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Microsoft.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Microsoft.list
     path: ./ruleset/ACL4SSR/Microsoft.list
     interval: 86400
   Apple:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Apple.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Apple.list
     path: ./ruleset/ACL4SSR/Apple.list
     interval: 86400
   Telegram:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Telegram.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Telegram.list
     path: ./ruleset/ACL4SSR/Telegram.list
     interval: 86400
   Ruleset_AI:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/AI.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/AI.list
     path: ./ruleset/ACL4SSR/Ruleset/AI.list
     interval: 86400
   Ruleset_OpenAi:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/OpenAi.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/OpenAi.list
     path: ./ruleset/ACL4SSR/Ruleset/OpenAi.list
     interval: 86400
   Ruleset_NetEaseMusic:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/NetEaseMusic.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/NetEaseMusic.list
     path: ./ruleset/ACL4SSR/Ruleset/NetEaseMusic.list
     interval: 86400
   Ruleset_Epic:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Epic.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Epic.list
     path: ./ruleset/ACL4SSR/Ruleset/Epic.list
     interval: 86400
   Ruleset_Origin:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Origin.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Origin.list
     path: ./ruleset/ACL4SSR/Ruleset/Origin.list
     interval: 86400
   Ruleset_Sony:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Sony.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Sony.list
     path: ./ruleset/ACL4SSR/Ruleset/Sony.list
     interval: 86400
   Ruleset_Steam:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Steam.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Steam.list
     path: ./ruleset/ACL4SSR/Ruleset/Steam.list
     interval: 86400
   Ruleset_Nintendo:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Nintendo.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Nintendo.list
     path: ./ruleset/ACL4SSR/Ruleset/Nintendo.list
     interval: 86400
   Ruleset_EHGallery:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/EHGallery.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/EHGallery.list
     path: ./ruleset/ACL4SSR/Ruleset/EHGallery.list
     interval: 86400
   Ruleset_YouTube:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/YouTube.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/YouTube.list
     path: ./ruleset/ACL4SSR/Ruleset/YouTube.list
     interval: 86400
   Ruleset_Netflix:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Netflix.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Netflix.list
     path: ./ruleset/ACL4SSR/Ruleset/Netflix.list
     interval: 86400
   Ruleset_Bahamut:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Bahamut.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Bahamut.list
     path: ./ruleset/ACL4SSR/Ruleset/Bahamut.list
     interval: 86400
   Ruleset_BilibiliHMT:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/BilibiliHMT.list
     path: ./ruleset/ACL4SSR/Ruleset/BilibiliHMT.list
     interval: 86400
   Ruleset_Bilibili:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/Bilibili.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/Bilibili.list
     path: ./ruleset/ACL4SSR/Ruleset/Bilibili.list
     interval: 86400
   ChinaMedia:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/rules/ChinaMedia.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/rules/ChinaMedia.list
     path: ./ruleset/ACL4SSR/ChinaMedia.list
     interval: 86400
   ProxyMedia:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/rules/ProxyMedia.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/rules/ProxyMedia.list
     path: ./ruleset/ACL4SSR/ProxyMedia.list
     interval: 86400
   ProxyGFWlist:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ProxyGFWlist.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/ProxyGFWlist.list
     path: ./ruleset/ACL4SSR/ProxyGFWlist.list
     interval: 86400
   ChinaDomain:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ChinaDomain.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/ChinaDomain.list
     path: ./ruleset/ACL4SSR/ChinaDomain.list
     interval: 86400
   ChinaCompanyIp:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/ChinaCompanyIp.list
     path: ./ruleset/ACL4SSR/ChinaCompanyIp.list
     interval: 86400
   Download:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/rules/Download.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/rules/Download.list
     path: ./ruleset/ACL4SSR/Download.list
     interval: 86400
 rules:

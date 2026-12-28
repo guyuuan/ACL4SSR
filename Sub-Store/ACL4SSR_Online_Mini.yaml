@@ -38,77 +38,77 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/LocalAreaNetwork.list
     path: ./ruleset/ACL4SSR/LocalAreaNetwork.list
     interval: 86400
   UnBan:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/UnBan.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/UnBan.list
     path: ./ruleset/ACL4SSR/UnBan.list
     interval: 86400
   BanAD:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/BanAD.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/BanAD.list
     path: ./ruleset/ACL4SSR/BanAD.list
     interval: 86400
   BanProgramAD:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/BanProgramAD.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/BanProgramAD.list
     path: ./ruleset/ACL4SSR/BanProgramAD.list
     interval: 86400
   GoogleCN:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/GoogleCN.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/GoogleCN.list
     path: ./ruleset/ACL4SSR/GoogleCN.list
     interval: 86400
   Ruleset_SteamCN:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Ruleset/SteamCN.list
     path: ./ruleset/ACL4SSR/Ruleset/SteamCN.list
     interval: 86400
   Telegram:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Telegram.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/Telegram.list
     path: ./ruleset/ACL4SSR/Telegram.list
     interval: 86400
   ProxyMedia:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/rules/ProxyMedia.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@rm/Sub-Store/rules/ProxyMedia.list
     path: ./ruleset/ACL4SSR/ProxyMedia.list
     interval: 86400
   ProxyLite:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ProxyLite.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/ProxyLite.list
     path: ./ruleset/ACL4SSR/ProxyLite.list
     interval: 86400
   ChinaDomain:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ChinaDomain.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/ChinaDomain.list
     path: ./ruleset/ACL4SSR/ChinaDomain.list
     interval: 86400
   ChinaCompanyIp:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    url: https://cdn.jsdelivr.net/gh/guyuuan/ACL4SSR@master/Clash/ChinaCompanyIp.list
     path: ./ruleset/ACL4SSR/ChinaCompanyIp.list
     interval: 86400
 rules:

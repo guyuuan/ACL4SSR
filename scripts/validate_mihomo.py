@@ -1,5 +1,6 @@
 """Check generated templates, optionally using a local Mihomo and GeoIP database."""
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -8,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from generate_mihomo import OUT, RAW
+from generate_mihomo import OUT, CDN
 
 REGIONS = {"香港": "🇭🇰 01", "台湾": "tw02", "日本": "JP 03", "狮城": "🇸🇬 04",
            "美国": "US-05", "韩国": "韩国 06", "欧洲": "London 07"}
@@ -43,12 +44,19 @@ def check(path, clash, home, binary):
             assert fields[1] in providers, rule
     assert data["rules"][-1].startswith("MATCH,")
     for p in providers.values():
-        rel = p["url"].removeprefix(RAW)
+        assert p["url"].startswith((CDN + "master/Clash/", CDN + "rm/Sub-Store/rules/")), p["url"]
+        rel = p["url"].removeprefix(CDN)
         src = clash / rel.removeprefix("master/Clash/") if rel.startswith("master/Clash/") else Path(rel.removeprefix("rm/"))
         assert src.stat().st_size > 0, src
         dest = home / p["path"]
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(src, dest)
+    script = OUT / "scripts" / (path.stem + ".js")
+    test = Path(__file__).with_name("validate_script.js")
+    outputs = subprocess.check_output(
+        ["node", test, script], text=True,
+        input=json.dumps({"template": data, "regions": REGIONS}),
+    )
     if binary:
         config = home / "config.yaml"
         nodes = [dict(name=s, type="socks5", server="127.0.0.1", port=1080)
@@ -58,9 +66,9 @@ def check(path, clash, home, binary):
                     "tls": True, "flow": "xtls-rprx-vision", "servername": "example.org",
                     "client-fingerprint": "chrome",
                     "reality-opts": {"public-key": "AQ" + "A"*41, "short-id": "12345678"}}
-        for injected in ([], nodes):
-            data["proxies"] = injected
-            config.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+        cases = [data, {**data, "proxies": nodes}, *json.loads(outputs)]
+        for case in cases:
+            config.write_text(yaml.safe_dump(case, allow_unicode=True), encoding="utf-8")
             r = subprocess.run([binary, "-t", "-d", str(home)], capture_output=True, text=True)
             if r.returncode:
                 raise RuntimeError(f"{path}: {r.stdout}{r.stderr}")
@@ -74,10 +82,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     paths = sorted(OUT.glob("*.yaml"))
     assert paths and {p.stem for p in paths} == {p.stem for p in (args.clash / "config").glob("*.ini")}
+    assert {p.stem for p in paths} == {p.stem for p in (OUT / "scripts").glob("*.js")}
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp)
         if args.mmdb:
             shutil.copyfile(args.mmdb, home / "Country.mmdb")
         for path in paths:
             check(path, args.clash, home, args.mihomo)
-    print(f"Validated {len(paths)} templates, {2*len(paths) if args.mihomo else 0} Mihomo checks")
+    print(f"Validated {len(paths)} YAML and JS pairs, {5*len(paths) if args.mihomo else 0} Mihomo checks")
