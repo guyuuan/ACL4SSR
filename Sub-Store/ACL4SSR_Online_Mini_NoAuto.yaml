@@ -1,0 +1,117 @@
+proxies: []
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - DIRECT
+  include-all-proxies: true
+  empty-fallback: REJECT
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+- name: 🛑 全球拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  include-all-proxies: true
+  empty-fallback: REJECT
+rule-providers:
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    path: ./ruleset/ACL4SSR/LocalAreaNetwork.list
+    interval: 86400
+  UnBan:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/UnBan.list
+    path: ./ruleset/ACL4SSR/UnBan.list
+    interval: 86400
+  BanAD:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/BanAD.list
+    path: ./ruleset/ACL4SSR/BanAD.list
+    interval: 86400
+  BanProgramAD:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/BanProgramAD.list
+    path: ./ruleset/ACL4SSR/BanProgramAD.list
+    interval: 86400
+  GoogleCN:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/GoogleCN.list
+    path: ./ruleset/ACL4SSR/GoogleCN.list
+    interval: 86400
+  Ruleset_SteamCN:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    path: ./ruleset/ACL4SSR/Ruleset/SteamCN.list
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/Telegram.list
+    path: ./ruleset/ACL4SSR/Telegram.list
+    interval: 86400
+  ProxyMedia:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/rm/Sub-Store/rules/ProxyMedia.list
+    path: ./ruleset/ACL4SSR/ProxyMedia.list
+    interval: 86400
+  ProxyLite:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ProxyLite.list
+    path: ./ruleset/ACL4SSR/ProxyLite.list
+    interval: 86400
+  ChinaDomain:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ChinaDomain.list
+    path: ./ruleset/ACL4SSR/ChinaDomain.list
+    interval: 86400
+  ChinaCompanyIp:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/guyuuan/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    path: ./ruleset/ACL4SSR/ChinaCompanyIp.list
+    interval: 86400
+rules:
+- RULE-SET,LocalAreaNetwork,🎯 全球直连
+- RULE-SET,UnBan,🎯 全球直连
+- RULE-SET,BanAD,🛑 全球拦截
+- RULE-SET,BanProgramAD,🛑 全球拦截
+- RULE-SET,GoogleCN,🎯 全球直连
+- RULE-SET,Ruleset_SteamCN,🎯 全球直连
+- RULE-SET,Telegram,🚀 节点选择
+- RULE-SET,ProxyMedia,🚀 节点选择
+- RULE-SET,ProxyLite,🚀 节点选择
+- RULE-SET,ChinaDomain,🎯 全球直连
+- RULE-SET,ChinaCompanyIp,🎯 全球直连
+- GEOIP,CN,🎯 全球直连
+- MATCH,🐟 漏网之鱼

@@ -1,0 +1,47 @@
+name: Generate Mihomo templates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 0 * * *'
+  push:
+    branches: [rm]
+    paths: ['scripts/**', '.github/workflows/generate-mihomo.yml']
+
+permissions:
+  contents: write
+
+concurrency: generate-mihomo
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/rm'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate from master without switching branches
+        run: |
+          python -m pip install -r scripts/requirements.txt
+          git fetch --depth=1 origin master
+          git archive FETCH_HEAD Clash | tar -x -C "$RUNNER_TEMP"
+          python scripts/generate_mihomo.py "$RUNNER_TEMP/Clash"
+      - name: Validate empty and populated templates
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz -o mihomo.gz
+          echo 'fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69  mihomo.gz' | sha256sum -c
+          gzip -dc mihomo.gz > mihomo
+          chmod +x mihomo
+          curl -fsSL --retry 3 https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb -o Country.mmdb
+          cd "$GITHUB_WORKSPACE"
+          python scripts/validate_mihomo.py "$RUNNER_TEMP/Clash" --mihomo "$RUNNER_TEMP/mihomo" --mmdb "$RUNNER_TEMP/Country.mmdb"
+      - name: Commit generated templates and compatible rules
+        run: |
+          git add Sub-Store/*.yaml Sub-Store/rules
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh Sub-Store templates from master"
+          git push origin HEAD:rm
